@@ -70,6 +70,7 @@ export class PropertyValue {
       case DataFormat.INT16:
       case DataFormat.INT32:
       case DataFormat.INT64:
+      case DataFormat.TIMESTAMP:
         this._numberValue = this.value().rawValue();
         this._stringValue = this._numberValue.toString();
         break;

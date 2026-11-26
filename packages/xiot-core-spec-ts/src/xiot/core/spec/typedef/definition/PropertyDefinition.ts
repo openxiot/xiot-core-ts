@@ -84,6 +84,7 @@ export class PropertyDefinition extends WithLifecycle {
             case DataFormat.INT16:
             case DataFormat.INT32:
             case DataFormat.INT64:
+            case DataFormat.TIMESTAMP:
                 return true;
 
             default:

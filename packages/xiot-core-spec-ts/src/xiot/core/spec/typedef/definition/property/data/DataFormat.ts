@@ -15,6 +15,7 @@ export enum DataFormat {
   HEX = 'hex',
   TLV8 = 'tlv8',
   COMBINATION = 'combination',
+  TIMESTAMP = 'timestamp',
 }
 
 export function DataFormatCheck(format: DataFormat, value: DataValue<any>): boolean {
@@ -50,6 +51,7 @@ export function getFormatJSBase(format: string) {
     case 'int16':
     case 'int32':
     case 'int64':
+    case 'timestamp':
     case 'float':
       return 'number';
 
@@ -75,6 +77,7 @@ export function getValueRangeEnabled(format: DataFormat): boolean {
     case DataFormat.INT16:
     case DataFormat.INT32:
     case DataFormat.INT64:
+    case DataFormat.TIMESTAMP:
     case DataFormat.FLOAT:
     case DataFormat.HEX:
       return true;
@@ -93,6 +96,7 @@ export function getValueListEnabled(format: DataFormat): boolean {
     case DataFormat.INT16:
     case DataFormat.INT32:
     case DataFormat.INT64:
+    case DataFormat.TIMESTAMP:
     case DataFormat.HEX:
       return true;
 

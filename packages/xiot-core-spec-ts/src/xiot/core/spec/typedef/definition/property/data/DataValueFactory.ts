@@ -10,6 +10,7 @@ import { Vint8 } from './value/Vint8';
 import { Vint16 } from './value/Vint16';
 import { Vint32 } from './value/Vint32';
 import { Vint64 } from './value/Vint64';
+import { Vtimestamp } from './value/Vtimestamp';
 import { Vhex } from './value/Vhex';
 import { Vtlv8 } from './value/Vtlv8';
 import { Vcombination } from './value/Vcombination';
@@ -46,6 +47,9 @@ export class DataValueFactory {
 
       case DataFormat.INT64:
         return new Vint64();
+
+      case DataFormat.TIMESTAMP:
+        return new Vtimestamp();
 
       case DataFormat.HEX:
         return new Vhex();
@@ -93,6 +97,9 @@ export class DataValueFactory {
       case DataFormat.INT64:
         return Vint64.create(value);
 
+      case DataFormat.TIMESTAMP:
+        return Vtimestamp.create(value);
+
       case DataFormat.HEX:
         return Vhex.create(value);
 
@@ -138,6 +145,9 @@ export class DataValueFactory {
 
       case DataFormat.INT64:
         return Vint64.fromString(value);
+
+      case DataFormat.TIMESTAMP:
+        return Vtimestamp.fromString(value);
 
       case DataFormat.HEX:
         return Vhex.fromString(value);
