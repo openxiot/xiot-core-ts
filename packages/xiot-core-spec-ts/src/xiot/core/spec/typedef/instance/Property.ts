@@ -133,6 +133,9 @@ export class Property  {
       case DataFormat.INT32:
       case DataFormat.INT64:
       case DataFormat.TIMESTAMP:
+      case DataFormat.BITMAP8:
+      case DataFormat.BITMAP16:
+      case DataFormat.BITMAP32:
         return true;
 
       default:

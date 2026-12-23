@@ -10,8 +10,9 @@ export class ValueListCodec {
 
     if (array != null) {
       for (const v of array) {
-        if (v.hasOwnProperty('value') && v.hasOwnProperty('description')) {
-          list.values.push(new ValueDefinition(format, v[Spec.VALUE], DescriptionCodec.decode(v[Spec.DESCRIPTION])));
+        if ((v.hasOwnProperty(Spec.VALUE) || v.hasOwnProperty(Spec.BIT)) && v.hasOwnProperty(Spec.DESCRIPTION)) {
+          const value = v.hasOwnProperty(Spec.VALUE) ? v[Spec.VALUE] : v[Spec.BIT];
+          list.values.push(new ValueDefinition(format, value, DescriptionCodec.decode(v[Spec.DESCRIPTION])));
         }
       }
     }
@@ -24,7 +25,12 @@ export class ValueListCodec {
 
     for (const v of list.values) {
       const o: any = {};
-      o[Spec.VALUE] = v.value.rawValue();
+      const format = v.value.getFormat();
+      if (format === DataFormat.BITMAP8 || format === DataFormat.BITMAP16 || format === DataFormat.BITMAP32) {
+        o[Spec.BIT] = v.value.rawValue();
+      } else {
+        o[Spec.VALUE] = v.value.rawValue();
+      }
       o[Spec.DESCRIPTION] = DescriptionCodec.encode(v.description);
       array.push(o);
     }

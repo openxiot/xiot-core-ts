@@ -16,6 +16,9 @@ export enum DataFormat {
   TLV8 = 'tlv8',
   COMBINATION = 'combination',
   TIMESTAMP = 'timestamp',
+  BITMAP8 = '8-bitmap',
+  BITMAP16 = '16-bitmap',
+  BITMAP32 = '32-bitmap',
 }
 
 export function DataFormatCheck(format: DataFormat, value: DataValue<any>): boolean {
@@ -52,6 +55,9 @@ export function getFormatJSBase(format: string) {
     case 'int32':
     case 'int64':
     case 'timestamp':
+    case '8-bitmap':
+    case '16-bitmap':
+    case '32-bitmap':
     case 'float':
       return 'number';
 
@@ -97,6 +103,9 @@ export function getValueListEnabled(format: DataFormat): boolean {
     case DataFormat.INT32:
     case DataFormat.INT64:
     case DataFormat.TIMESTAMP:
+    case DataFormat.BITMAP8:
+    case DataFormat.BITMAP16:
+    case DataFormat.BITMAP32:
     case DataFormat.HEX:
       return true;
 

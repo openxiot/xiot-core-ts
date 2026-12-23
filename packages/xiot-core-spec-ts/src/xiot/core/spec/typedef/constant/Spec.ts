@@ -38,6 +38,8 @@ export class Spec {
 
   public static VALUE = 'value';
 
+  public static BIT = 'bit';
+
   public static UNIT = 'unit';
 
   public static PROPERTY = 'property';

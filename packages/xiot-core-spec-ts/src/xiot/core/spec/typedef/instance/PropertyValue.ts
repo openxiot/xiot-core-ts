@@ -71,6 +71,9 @@ export class PropertyValue {
       case DataFormat.INT32:
       case DataFormat.INT64:
       case DataFormat.TIMESTAMP:
+      case DataFormat.BITMAP8:
+      case DataFormat.BITMAP16:
+      case DataFormat.BITMAP32:
         this._numberValue = this.value().rawValue();
         this._stringValue = this._numberValue.toString();
         break;
