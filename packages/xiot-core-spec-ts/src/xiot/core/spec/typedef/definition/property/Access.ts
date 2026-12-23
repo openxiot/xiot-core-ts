@@ -3,12 +3,22 @@ export class Access {
   public isReadable = false;
   public isWritable = false;
   public isNotifiable = false;
+  public isArgument = false;
+  public isScene = false;
 
-  static of(readable: boolean, writable: boolean, notifiable: boolean): Access {
+  static of(
+    readable: boolean,
+    writable: boolean,
+    notifiable: boolean,
+    argument = false,
+    scene = false
+  ): Access {
     const thiz = new Access();
     thiz.isReadable = readable;
     thiz.isWritable = writable;
     thiz.isNotifiable = notifiable;
+    thiz.isArgument = argument;
+    thiz.isScene = scene;
     return thiz;
   }
 
@@ -27,6 +37,14 @@ export class Access {
 
         case 'notify':
           thiz.isNotifiable = true;
+          break;
+
+        case 'argument':
+          thiz.isArgument = true;
+          break;
+
+        case 'scene':
+          thiz.isScene = true;
           break;
       }
     }
@@ -49,6 +67,14 @@ export class Access {
       array.push('notify');
     }
 
+    if (this.isArgument) {
+      array.push('argument');
+    }
+
+    if (this.isScene) {
+      array.push('scene');
+    }
+
     return array;
   }
 
@@ -65,6 +91,14 @@ export class Access {
 
     if (this.isNotifiable) {
       array.push('N');
+    }
+
+    if (this.isArgument) {
+      array.push('A');
+    }
+
+    if (this.isScene) {
+      array.push('S');
     }
 
     return array.join(' ');
@@ -85,6 +119,14 @@ export class Access {
       array.push('可通知');
     }
 
+    if (this.isArgument) {
+      array.push('参数');
+    }
+
+    if (this.isScene) {
+      array.push('场景');
+    }
+
     return array;
   }
 
@@ -100,6 +142,14 @@ export class Access {
 
     if (this.isNotifiable) {
       array.push({ key: 'notify', value: '可通知' });
+    }
+
+    if (this.isArgument) {
+      array.push({ key: 'argument', value: '参数' });
+    }
+
+    if (this.isScene) {
+      array.push({ key: 'scene', value: '场景' });
     }
 
     return array;
