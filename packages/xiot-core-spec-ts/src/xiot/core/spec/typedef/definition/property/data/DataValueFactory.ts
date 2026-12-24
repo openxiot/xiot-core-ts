@@ -16,8 +16,8 @@ import { Vbitmap16 } from './value/Vbitmap16';
 import { Vbitmap32 } from './value/Vbitmap32';
 import { Vbitmask8 } from './value/Vbitmask8';
 import { Vbitmask16 } from './value/Vbitmask16';
-import { Vscale16 } from './value/Vscale16';
-import { Vscale32 } from './value/Vscale32';
+import { Vscaled16 } from './value/Vscaled16';
+import { Vscaled32 } from './value/Vscaled32';
 import { Vhex } from './value/Vhex';
 import { Vtlv8 } from './value/Vtlv8';
 import { Vcombination } from './value/Vcombination';
@@ -73,11 +73,11 @@ export class DataValueFactory {
       case DataFormat.BITMASK16:
         return new Vbitmask16();
 
-      case DataFormat.SCALE16:
-        return new Vscale16();
+      case DataFormat.SCALED16:
+        return new Vscaled16();
 
-      case DataFormat.SCALE32:
-        return new Vscale32();
+      case DataFormat.SCALED32:
+        return new Vscaled32();
 
       case DataFormat.HEX:
         return new Vhex();
@@ -143,11 +143,11 @@ export class DataValueFactory {
       case DataFormat.BITMASK16:
         return Vbitmask16.create(value);
 
-      case DataFormat.SCALE16:
-        return Vscale16.create(value);
+      case DataFormat.SCALED16:
+        return Vscaled16.create(value);
 
-      case DataFormat.SCALE32:
-        return Vscale32.create(value);
+      case DataFormat.SCALED32:
+        return Vscaled32.create(value);
 
       case DataFormat.HEX:
         return Vhex.create(value);
@@ -213,11 +213,11 @@ export class DataValueFactory {
       case DataFormat.BITMASK16:
         return Vbitmask16.fromString(value);
 
-      case DataFormat.SCALE16:
-        return Vscale16.fromString(value);
+      case DataFormat.SCALED16:
+        return Vscaled16.fromString(value);
 
-      case DataFormat.SCALE32:
-        return Vscale32.fromString(value);
+      case DataFormat.SCALED32:
+        return Vscaled32.fromString(value);
 
       case DataFormat.HEX:
         return Vhex.fromString(value);

@@ -76,8 +76,8 @@ export class PropertyValue {
       case DataFormat.BITMAP32:
       case DataFormat.BITMASK8:
       case DataFormat.BITMASK16:
-      case DataFormat.SCALE16:
-      case DataFormat.SCALE32:
+      case DataFormat.SCALED16:
+      case DataFormat.SCALED32:
         this._numberValue = this.value().rawValue();
         this._stringValue = this._numberValue.toString();
         break;

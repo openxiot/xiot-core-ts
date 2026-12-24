@@ -1,13 +1,13 @@
 import { DataValue } from '../DataValue';
 import { DataFormat } from '../DataFormat';
 
-export class Vscale16 implements DataValue<number> {
+export class Vscaled32 implements DataValue<number> {
   private value = 0;
 
-  static create(value: Object): Vscale16 {
+  static create(value: Object): Vscaled32 {
     const type = typeof value;
     if (type === 'number') {
-      const v = new Vscale16();
+      const v = new Vscaled32();
       v.value = <number>value;
       return v;
     }
@@ -15,8 +15,8 @@ export class Vscale16 implements DataValue<number> {
     throw new Error(`invalid value: ${value} typeof(value): ${type}`);
   }
 
-  static fromString(value: string): Vscale16 {
-    const v = new Vscale16();
+  static fromString(value: string): Vscaled32 {
+    const v = new Vscaled32();
     v.value = Number.parseInt(value);
     return v;
   }
@@ -26,11 +26,11 @@ export class Vscale16 implements DataValue<number> {
   }
 
   lessEquals(max: DataValue<number>): boolean {
-    if (!(max instanceof Vscale16)) {
+    if (!(max instanceof Vscaled32)) {
       return false;
     }
 
-    return this.value <= (<Vscale16>max).value;
+    return this.value <= (<Vscaled32>max).value;
   }
 
   validate(min: DataValue<number>, max: DataValue<number>, step?: DataValue<number>): boolean {
@@ -38,18 +38,11 @@ export class Vscale16 implements DataValue<number> {
   }
 
   validate2(min: DataValue<number>, max: DataValue<number>): boolean {
-    // if (!(min instanceof Vscale16) || !(max instanceof Vscale16)) {
-    //   console.log('validate failed, minValue is null');
-    //   return false;
-    // }
-
-    if (this.value < (<Vscale16>min).value) {
-      console.log(`validate failed, ${this.value} < minValue(${(<Vscale16>min).value})`);
+    if (!(min instanceof Vscaled32) || !(max instanceof Vscaled32)) {
       return false;
     }
 
-    if (this.value > (<Vscale16>max).value) {
-      console.log(`validate failed, ${this.value} > maxValue(${(<Vscale16>max).value})`);
+    if (this.value < (<Vscaled32>min).value || this.value > (<Vscaled32>max).value) {
       return false;
     }
 
@@ -57,13 +50,13 @@ export class Vscale16 implements DataValue<number> {
   }
 
   validate3(min: DataValue<number>, max: DataValue<number>, step: DataValue<number> | null): boolean {
-    // if (!(min instanceof Vscale16) || !(max instanceof Vscale16) || !(step instanceof Vscale16)) {
-    //   return false;
-    // }
+    if (!(min instanceof Vscaled32) || !(max instanceof Vscaled32) || !(step instanceof Vscaled32)) {
+      return false;
+    }
 
-    const minValue = (<Vscale16>min).value;
-    const maxValue = (<Vscale16>max).value;
-    const stepValue = (<Vscale16>step).value;
+    const minValue = (<Vscaled32>min).value;
+    const maxValue = (<Vscaled32>max).value;
+    const stepValue = (<Vscaled32>step).value;
 
     for (let v = minValue; v <= maxValue; v += stepValue) {
       if (v === this.value) {
@@ -79,6 +72,6 @@ export class Vscale16 implements DataValue<number> {
   }
 
   getFormat(): DataFormat {
-    return DataFormat.SCALE16;
+    return DataFormat.SCALED32;
   }
 }
