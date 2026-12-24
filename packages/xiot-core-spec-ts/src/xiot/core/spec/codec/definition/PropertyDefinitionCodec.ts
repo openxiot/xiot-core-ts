@@ -3,7 +3,7 @@ import {Spec} from '../../typedef/constant/Spec';
 import {PropertyType} from '../../typedef/definition/urn/PropertyType';
 import {PropertyDefinition} from '../../typedef/definition/PropertyDefinition';
 import {DescriptionCodec} from './DescriptionCodec';
-import {DataFormat, DataFormatFromString, DataFormatToString} from '../../typedef/definition/property/data/DataFormat';
+import {DataFormat, DataFormatFromString, DataFormatToString, requiresScale} from '../../typedef/definition/property/data/DataFormat';
 import {Access} from '../../typedef/definition/property/Access';
 import {ValueListCodec} from './ValueListCodec';
 import {ValueRangeCodec} from './ValueRangeCodec';
@@ -50,6 +50,13 @@ export class PropertyDefinitionCodec {
     def.format = DataFormatFromString(o[Spec.FORMAT]);
     def.access = Access.create(o[Spec.ACCESS]);
     def.unit = o[Spec.UNIT];
+    if (o.hasOwnProperty(Spec.SCALE) && typeof o[Spec.SCALE] === 'number') {
+      def.scale = o[Spec.SCALE];
+    }
+
+    if (requiresScale(def.format) && def.scale == null) {
+      throw new Error(`scale is required for format: ${def.format}`);
+    }
 
     if (def.format === DataFormat.COMBINATION) {
       def.members = PropertyDefinitionCodec.decodeMembers(o[Spec.MEMBERS]);
@@ -90,6 +97,10 @@ export class PropertyDefinitionCodec {
 
     if (def.unit != null) {
       o[Spec.UNIT] = def.unit;
+    }
+
+    if (def.scale != null) {
+      o[Spec.SCALE] = def.scale;
     }
 
     if (def.members?.length > 0) {

@@ -19,6 +19,8 @@ export class PropertyDefinition extends WithLifecycle {
 
     unit: string | null = null;
 
+    scale: number | null = null;
+
     members: Array<PropertyType> = [];
 
     constructor(type: PropertyType, description: Map<string, string>) {
@@ -88,6 +90,10 @@ export class PropertyDefinition extends WithLifecycle {
             case DataFormat.BITMAP8:
             case DataFormat.BITMAP16:
             case DataFormat.BITMAP32:
+            case DataFormat.BITMASK8:
+            case DataFormat.BITMASK16:
+            case DataFormat.SCALE16:
+            case DataFormat.SCALE32:
                 return true;
 
             default:

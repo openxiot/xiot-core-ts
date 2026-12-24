@@ -51,6 +51,10 @@ export * from './xiot/core/spec/typedef/definition/property/data/value/Vtimestam
 export * from './xiot/core/spec/typedef/definition/property/data/value/Vbitmap8';
 export * from './xiot/core/spec/typedef/definition/property/data/value/Vbitmap16';
 export * from './xiot/core/spec/typedef/definition/property/data/value/Vbitmap32';
+export * from './xiot/core/spec/typedef/definition/property/data/value/Vbitmask8';
+export * from './xiot/core/spec/typedef/definition/property/data/value/Vbitmask16';
+export * from './xiot/core/spec/typedef/definition/property/data/value/Vscale16';
+export * from './xiot/core/spec/typedef/definition/property/data/value/Vscale32';
 export * from './xiot/core/spec/typedef/definition/property/data/value/Vstring';
 export * from './xiot/core/spec/typedef/definition/property/data/value/Vuint8';
 export * from './xiot/core/spec/typedef/definition/property/data/value/Vuint16';

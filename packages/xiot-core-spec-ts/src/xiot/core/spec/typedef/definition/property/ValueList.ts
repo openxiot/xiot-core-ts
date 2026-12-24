@@ -30,7 +30,8 @@ export class ValueList implements ConstraintValue {
 
   private isBitmap(value: DataValue<any>): boolean {
     const format = value.getFormat();
-    return format === DataFormat.BITMAP8 || format === DataFormat.BITMAP16 || format === DataFormat.BITMAP32;
+    return format === DataFormat.BITMAP8 || format === DataFormat.BITMAP16 || format === DataFormat.BITMAP32 ||
+      format === DataFormat.BITMASK8 || format === DataFormat.BITMASK16;
   }
 
   public toString(): string {

@@ -136,6 +136,10 @@ export class Property  {
       case DataFormat.BITMAP8:
       case DataFormat.BITMAP16:
       case DataFormat.BITMAP32:
+      case DataFormat.BITMASK8:
+      case DataFormat.BITMASK16:
+      case DataFormat.SCALE16:
+      case DataFormat.SCALE32:
         return true;
 
       default:

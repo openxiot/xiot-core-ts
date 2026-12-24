@@ -26,7 +26,8 @@ export class ValueListCodec {
     for (const v of list.values) {
       const o: any = {};
       const format = v.value.getFormat();
-      if (format === DataFormat.BITMAP8 || format === DataFormat.BITMAP16 || format === DataFormat.BITMAP32) {
+      if (format === DataFormat.BITMAP8 || format === DataFormat.BITMAP16 || format === DataFormat.BITMAP32 ||
+          format === DataFormat.BITMASK8 || format === DataFormat.BITMASK16) {
         o[Spec.BIT] = v.value.rawValue();
       } else {
         o[Spec.VALUE] = v.value.rawValue();

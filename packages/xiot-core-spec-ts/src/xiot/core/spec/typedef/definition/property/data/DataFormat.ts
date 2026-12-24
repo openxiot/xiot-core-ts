@@ -19,6 +19,14 @@ export enum DataFormat {
   BITMAP8 = '8-bitmap',
   BITMAP16 = '16-bitmap',
   BITMAP32 = '32-bitmap',
+  BITMASK8 = 'bitmask8',
+  BITMASK16 = 'bitmask16',
+  SCALE16 = 'scale16',
+  SCALE32 = 'scale32',
+}
+
+export function requiresScale(format: DataFormat): boolean {
+  return format === DataFormat.SCALE16 || format === DataFormat.SCALE32;
 }
 
 export function DataFormatCheck(format: DataFormat, value: DataValue<any>): boolean {
@@ -58,6 +66,10 @@ export function getFormatJSBase(format: string) {
     case '8-bitmap':
     case '16-bitmap':
     case '32-bitmap':
+    case 'bitmask8':
+    case 'bitmask16':
+    case 'scale16':
+    case 'scale32':
     case 'float':
       return 'number';
 
@@ -85,6 +97,8 @@ export function getValueRangeEnabled(format: DataFormat): boolean {
     case DataFormat.INT64:
     case DataFormat.TIMESTAMP:
     case DataFormat.FLOAT:
+    case DataFormat.SCALE16:
+    case DataFormat.SCALE32:
     case DataFormat.HEX:
       return true;
 
@@ -106,6 +120,10 @@ export function getValueListEnabled(format: DataFormat): boolean {
     case DataFormat.BITMAP8:
     case DataFormat.BITMAP16:
     case DataFormat.BITMAP32:
+    case DataFormat.BITMASK8:
+    case DataFormat.BITMASK16:
+    case DataFormat.SCALE16:
+    case DataFormat.SCALE32:
     case DataFormat.HEX:
       return true;
 

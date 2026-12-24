@@ -42,6 +42,8 @@ export class Spec {
 
   public static UNIT = 'unit';
 
+  public static SCALE = 'scale';
+
   public static PROPERTY = 'property';
 
   public static REPEAT = 'repeat';
