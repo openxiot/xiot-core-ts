@@ -5,25 +5,29 @@ export class Access {
   public isNotifiable = false;
   public isArgument = false;
   public isScene = false;
+  public isTimedWrite = false;
 
   static of(
     readable: boolean,
     writable: boolean,
     notifiable: boolean,
     argument = false,
-    scene = false
+    scene = false,
+    timedWrite = false
   ): Access {
     const thiz = new Access();
     thiz.isReadable = readable;
-    thiz.isWritable = writable;
+    thiz.isWritable = writable || timedWrite;
     thiz.isNotifiable = notifiable;
     thiz.isArgument = argument;
     thiz.isScene = scene;
+    thiz.isTimedWrite = timedWrite;
     return thiz;
   }
 
   static create(access: Array<string>): Access {
     const thiz = new Access();
+    let write = false;
 
     for (const v of access) {
       switch (v) {
@@ -32,7 +36,11 @@ export class Access {
           break;
 
         case 'write':
-          thiz.isWritable = true;
+          write = true;
+          break;
+
+        case 'timed-write':
+          thiz.isTimedWrite = true;
           break;
 
         case 'notify':
@@ -49,6 +57,11 @@ export class Access {
       }
     }
 
+    if (write && thiz.isTimedWrite) {
+      throw new Error('write and timed-write are mutually exclusive');
+    }
+
+    thiz.isWritable = write || thiz.isTimedWrite;
     return thiz;
   }
 
@@ -59,7 +72,9 @@ export class Access {
       array.push('read');
     }
 
-    if (this.isWritable) {
+    if (this.isTimedWrite) {
+      array.push('timed-write');
+    } else if (this.isWritable) {
       array.push('write');
     }
 
@@ -85,7 +100,9 @@ export class Access {
       array.push('R');
     }
 
-    if (this.isWritable) {
+    if (this.isTimedWrite) {
+      array.push('T');
+    } else if (this.isWritable) {
       array.push('W');
     }
 
@@ -111,7 +128,9 @@ export class Access {
       array.push('可读');
     }
 
-    if (this.isWritable) {
+    if (this.isTimedWrite) {
+      array.push('限时可写');
+    } else if (this.isWritable) {
       array.push('可写');
     }
 
@@ -136,7 +155,9 @@ export class Access {
       array.push({ key: 'read', value: '可读' });
     }
 
-    if (this.isWritable) {
+    if (this.isTimedWrite) {
+      array.push({ key: 'timed-write', value: '限时可写' });
+    } else if (this.isWritable) {
       array.push({ key: 'write', value: '可写' });
     }
 

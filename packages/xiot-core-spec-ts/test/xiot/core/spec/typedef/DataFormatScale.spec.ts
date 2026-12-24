@@ -30,6 +30,15 @@ describe('DataFormat.SCALE', () => {
 
     expect(DataValueFactory.createDefaultValue(DataFormat.SCALED16)).to.be.instanceOf(Vscaled16)
     expect(DataValueFactory.createFromString(DataFormat.SCALED32, '5').rawValue()).to.equal(5)
+    expect(DataValueFactory.createFromString(DataFormat.SCALED16, '-550').rawValue()).to.equal(-550)
+
+    const s16Negative = DataValueFactory.create(DataFormat.SCALED16, -550)
+    expect(s16Negative.rawValue()).to.equal(-550)
+    expect(s16Negative.rawValue() * 0.01).to.be.closeTo(-5.5, 0.000001)
+
+    const s32Negative = DataValueFactory.create(DataFormat.SCALED32, -5)
+    expect(s32Negative.rawValue()).to.equal(-5)
+    expect(s32Negative.rawValue() * 1000).to.equal(-5000)
   })
 
   it('decodes and encodes scale property definitions', () => {
@@ -67,6 +76,9 @@ describe('DataFormat.SCALE', () => {
         access: []
       }
       expect(() => PropertyDefinitionCodec.decode(json)).to.throw(/scale/)
+
+      const jsonZeroScale = { ...json, scale: 0 }
+      expect(() => PropertyDefinitionCodec.decode(jsonZeroScale)).to.throw(/scale/)
     }
   })
 })

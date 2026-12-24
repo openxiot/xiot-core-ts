@@ -51,6 +51,9 @@ export class PropertyDefinitionCodec {
     def.access = Access.create(o[Spec.ACCESS]);
     def.unit = o[Spec.UNIT];
     if (o.hasOwnProperty(Spec.SCALE) && typeof o[Spec.SCALE] === 'number') {
+      if (o[Spec.SCALE] <= 0) {
+        throw new Error(`scale must be positive: ${o[Spec.SCALE]}`);
+      }
       def.scale = o[Spec.SCALE];
     }
 
