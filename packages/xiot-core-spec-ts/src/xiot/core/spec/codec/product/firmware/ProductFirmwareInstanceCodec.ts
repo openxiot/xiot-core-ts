@@ -6,12 +6,16 @@ import {LifeCycleFromString} from "../../../typedef/lifecycle/Lifecycle";
 
 class FirmwareSampleCodec {
   static encode(x: FirmwareSample): any {
-    return {
+    const o: any = {
       memo: x.memo,
       url: x.url,
       size: x.size,
       md5: x.md5,
     };
+    if (x.sha256 !== undefined && x.sha256 !== null) {
+      o.sha256 = x.sha256;
+    }
+    return o;
   }
 
   static decode(o: any): FirmwareSample {
@@ -20,6 +24,7 @@ class FirmwareSampleCodec {
       o.url,
       o.size,
       o.md5,
+      o.sha256,
     );
   }
 }

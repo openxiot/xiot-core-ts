@@ -9,6 +9,7 @@ export class FirmwareSample {
     public url: string,
     public size: number,
     public md5: string,
+    public sha256?: string,
   ) {
   }
 }
